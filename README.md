@@ -1,6 +1,8 @@
 # Interactive Web Slides — turn complex material into knowledge anyone can take in
 
-**A Claude Code skill that reads a long, dense source (a PDF report, a white paper, a Markdown doc, a DOCX, a web page) and rebuilds it as a single-file, animated HTML slide deck: one idea per slide, every slide with a moving diagram tied to its numbers.**
+**An AI agent skill that reads a long, dense source (a PDF report, a white paper, a Markdown doc, a DOCX, a web page) and rebuilds it as a single-file, animated HTML slide deck: one idea per slide, every slide with a moving diagram tied to its numbers.**
+
+**Works with Claude Code, OpenAI Codex (GPT), Google Antigravity and Grok CLI.** The skill follows the open Agent Skills format (a folder with a `SKILL.md`), and the deck is built by plain Python scripts, so any coding agent that can read the instructions and run Python can use it. The author uses this same copy with all four.
 
 Most reports are hard to absorb: 40 pages, mixed charts, key numbers buried in paragraphs. This skill does what a good teacher does. It reads everything, picks out the ideas that matter, gives each idea its own slide with a short headline, a plain-language explanation and a picture that *moves* to show the point (a bar that grows, a flow that runs, a dot that travels along a process). The result opens in any browser, works on a phone, and needs no internet.
 
@@ -66,30 +68,40 @@ Every deck switches between light and dark live (button ◐ or key `T`).
 
 ## Install
 
-Requirements: [Claude Code](https://claude.com/claude-code), Python 3, and Playwright for source extraction and the screenshot check.
+Requirements: one of the agents below, Python 3, and Playwright for source extraction and the screenshot check.
 
 ```bash
 pip install playwright pillow
 playwright install chromium
 ```
 
-Copy the skill into your skills folder:
+Clone the skill into the skills folder of the agent you use:
+
+| Agent | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills/` (or `.claude/skills/` inside one project) |
+| OpenAI Codex (GPT) | `~/.agents/skills/` or `~/.codex/skills/` (or `.agents/skills/` inside one project) |
+| Google Antigravity | `~/.agents/skills/` (shared Agent Skills folder) |
+| Grok CLI | `~/.grok/skills/` |
 
 ```bash
+# example for Claude Code; change the target folder for the other agents
 git clone https://github.com/tunggiang198788-netizen/interactive-web-slides.git ~/.claude/skills/interactive-web-slides
 ```
 
-(Or into `.claude/skills/` inside one project. Optionally copy `web-slide-builder.md` into `.claude/agents/` for a dedicated agent.)
+One copy can serve several agents: clone it once and point a symlink (or a Windows junction) from each folder to it. If your agent has no skills folder, just tell it: *"Read `SKILL.md` in this folder and follow it."*
+
+Claude Code only, optional: copy `web-slide-builder.md` into `.claude/agents/` for a dedicated sub-agent.
 
 ## Use
 
-In Claude Code, just ask:
+In Claude Code, Codex, Antigravity or Grok, just ask:
 
 > Turn `report.pdf` into a web slide deck.
 > Make an HTML slide deck from https://example.com/article, theme `magazine-cover`.
 > Summarise this Markdown file as an animated deck for our CEO.
 
-Claude follows `SKILL.md`: extract the source → plan one idea per slide → write a small Python content script → build → run both checkers → hand you the HTML file.
+The agent follows `SKILL.md`: extract the source → plan one idea per slide → write a small Python content script → build → run both checkers → hand you the HTML file.
 
 Try the bundled 33-slide example yourself:
 
@@ -104,7 +116,7 @@ Viewer shortcuts: `← →` move · `O` outline · `T` light/dark · `P` theme �
 
 ## Good to know
 
-- The skill's instructions, code comments and checker messages are written in **Vietnamese**. Claude reads them without trouble and can build decks in any language; just ask for English slides.
+- The skill's instructions, code comments and checker messages are written in **Vietnamese**. Claude, GPT, Gemini and Grok all read them without trouble and can build decks in any language; just ask for English slides.
 - The default copyright line on the cover is `© 2026 Agent Video Gbe AI Hub`. Change it with the environment variable `DECK_COPYRIGHT="© 2026 Your Name"`, or set it to an empty string to hide it.
 - A few sections in `SKILL.md` (turning a deck into a video, publishing to the author's site) refer to the author's own toolchain and paths. They are not needed to build decks; ignore them or delete them.
 - `CHANGELOG.md` records every version and the design lessons behind it.
@@ -112,7 +124,7 @@ Viewer shortcuts: `← →` move · `O` outline · `T` light/dark · `P` theme �
 ## Repository layout
 
 ```
-SKILL.md                 instructions Claude follows
+SKILL.md                 instructions the agent follows
 assets/deck-shell.html   the deck frame (navigation, outline, motion, light/dark)
 assets/themes/*.css      11 themes
 assets/fonts/            embedded fonts (Be Vietnam Pro, JetBrains Mono)
@@ -125,6 +137,6 @@ docs/screenshots/        images used in this README
 
 ## Credits and licences
 
-- © 2026 **CLB GBE AI Hub**. Built with Claude Code, Antigravity and Codex.
+- © 2026 **CLB GBE AI Hub**. Built with Claude Code, Antigravity, Codex and Grok.
 - Code and docs: [MIT License](LICENSE) — free to use, change and share, including commercially; keep the copyright notice. The fonts are not covered by the MIT licence (see below).
 - Fonts: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1 — see `assets/fonts/OFL.txt`.
