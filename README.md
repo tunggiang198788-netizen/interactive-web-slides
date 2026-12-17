@@ -125,6 +125,6 @@ docs/screenshots/        images used in this README
 
 ## Credits and licences
 
-- Built by **Giang — GBE AI Hub** with Claude Code, Antigravity and Codex.
-- Code and docs: [MIT License](LICENSE) — free to use, change and share, including commercially; keep the copyright notice.
+- © 2026 **CLB GBE AI Hub**. Built with Claude Code, Antigravity and Codex.
+- Code and docs: [MIT License](LICENSE) — free to use, change and share, including commercially; keep the copyright notice. The fonts are not covered by the MIT licence (see below).
 - Fonts: [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font License 1.1 — see `assets/fonts/OFL.txt`.
