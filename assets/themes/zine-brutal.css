@@ -1,0 +1,86 @@
+/* ==========================================================================
+   THEME 08: ZINE BRUTAL CARD (Cảm hứng: frontend-slides BlockFrame + Raw Grid)
+   Kiến trúc: Nền ngoài vàng kem chấm bi đậm cá tính; toàn bộ slide nằm gọn trong
+   1 TỜ THẺ BÀI nổi khối (viền đen 3px + bóng cứng 10px 10px 0) + nút lật bài 2 bên!
+   ========================================================================== */
+html[data-style="zine-brutal"] {
+  --bg: #fde68a; --bg-panel: #fffdf7;
+  --card-bg: #fff9e8; --card-border: #18181b;
+  --text: #18181b; --text-muted: #3f3f46; --text-dim: #71717a;
+  --accent: #ea580c; --accent-soft: rgba(234, 88, 12, 0.16);
+  --danger: #dc2626; --danger-soft: rgba(220, 38, 38, 0.14);
+  --success: #2563eb; --success-soft: rgba(37, 99, 235, 0.14);
+  --grid: rgba(24, 24, 27, 0.13); --line: rgba(24, 24, 27, 0.22);
+  --track: rgba(24, 24, 27, 0.10); --muted-fill: #ca8a04;
+  --pill-bg: #fffdf7; --drawer-bg: #fef3c7;
+  --wm: transparent; --shadow: 5px 5px 0 #18181b;
+  --card-shadow: 4px 4px 0 #18181b; --sweep: rgba(255, 255, 255, 0.65);
+}
+html[data-style="zine-brutal"][data-theme="dark"] {
+  --bg: #1e1b2e; --bg-panel: #15141f;
+  --card-bg: #201e2e; --card-border: #facc15;
+  --text: #fafafa; --text-muted: #d4d4d8; --text-dim: #a1a1aa;
+  --accent: #fb923c; --accent-soft: rgba(251, 146, 60, 0.20);
+  --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.20);
+  --success: #60a5fa; --success-soft: rgba(96, 165, 250, 0.20);
+  --grid: rgba(250, 204, 21, 0.14); --line: rgba(250, 204, 21, 0.24);
+  --track: rgba(250, 250, 250, 0.12); --muted-fill: #facc15;
+  --pill-bg: #15141f; --drawer-bg: #15141f;
+  --shadow: 5px 5px 0 #facc15; --card-shadow: 4px 4px 0 #facc15;
+  --sweep: rgba(255, 255, 255, 0.16);
+}
+html[data-style="zine-brutal"] body::before {
+  background-image: radial-gradient(var(--grid) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+html[data-style="zine-brutal"] body::after { background-image: none; }
+html[data-style="zine-brutal"] .watermark-num { display: none; }
+
+/* Chuyển cảnh lật thẻ bài nghiêng (Card Tilt Flip) */
+html[data-style="zine-brutal"] .slide { padding: 28px 86px 76px; transform: translateX(72px) rotate(1.8deg) scale(.96); }
+html[data-style="zine-brutal"] .slide.from-left { transform: translateX(-72px) rotate(-1.8deg) scale(.96); }
+html[data-style="zine-brutal"] .slide.active { transform: none; }
+
+/* Cả slide đóng thành 1 TỜ BÀI ZINE nổi khối giữa nền vàng chấm bi */
+html[data-style="zine-brutal"] .slide-scroll {
+  max-width: 1080px; background: var(--bg-panel);
+  border: 3px solid var(--card-border); border-radius: 14px;
+  box-shadow: 10px 10px 0 var(--card-border);
+  padding: 28px 34px;
+}
+html[data-style="zine-brutal"] .slide-head { position: relative; padding-right: 76px; }
+html[data-style="zine-brutal"] .slide-idx {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: absolute; right: 0; top: 0; width: 56px; height: 56px;
+  background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 22px; font-weight: 800;
+  border: 2.5px solid var(--card-border); border-radius: 10px; box-shadow: 3px 3px 0 var(--card-border);
+  transform: rotate(5deg);
+}
+html[data-style="zine-brutal"] .glass-card,
+html[data-style="zine-brutal"] .kpi,
+html[data-style="zine-brutal"] .tile,
+html[data-style="zine-brutal"] .duo-a > .fig,
+html[data-style="zine-brutal"] .num-list li { border-width: 2px; border-radius: 8px; }
+
+/* Hai nút vuông bóng cứng lật bài đặt 2 bên trái/phải tờ bài */
+html[data-style="zine-brutal"] .edge-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px;
+  background: var(--bg-panel); color: var(--text); border: 2.5px solid var(--card-border);
+  border-radius: 10px; box-shadow: 4px 4px 0 var(--card-border);
+  font-size: 20px; font-weight: 800; cursor: pointer; z-index: 38; transition: transform .15s ease, background .15s ease;
+}
+html[data-style="zine-brutal"] .edge-btn:hover:not(:disabled) { background: var(--accent); color: #fff; transform: translateY(-50%) scale(1.06); }
+html[data-style="zine-brutal"] .edge-btn:disabled { opacity: .28; cursor: not-allowed; }
+html[data-style="zine-brutal"] .edge-prev { left: 18px; }
+html[data-style="zine-brutal"] .edge-next { right: 18px; }
+
+html[data-style="zine-brutal"] .control-pill { border-width: 2.5px; bottom: 14px; border-radius: 10px; }
+
+@media (max-width: 900px) {
+  html[data-style="zine-brutal"] .edge-btn { display: none; }
+  html[data-style="zine-brutal"] .slide { padding: 18px 12px 80px; }
+  html[data-style="zine-brutal"] .slide-scroll { padding: 18px 16px; box-shadow: 6px 6px 0 var(--card-border); }
+  html[data-style="zine-brutal"] .slide-head { padding-right: 0; }
+  html[data-style="zine-brutal"] .slide-idx { display: none; }
+}

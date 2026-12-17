@@ -1,0 +1,96 @@
+/* ==========================================================================
+   THEME 10: STORY TIMELINE (Cảm hứng: html-ppt-skill dir-key-nav-minimal + Nordic)
+   Kiến trúc: Thanh Hành Trình Stepper ngang (01 — 02 — 03 — 04 — 05) cố định
+   trên đỉnh bấm nhảy từng chặng + nền chuyển sắc dịu theo từng slide + mũi tên 2 mép.
+   ========================================================================== */
+html[data-style="story-timeline"] {
+  --bg: #eef4fa; --bg-panel: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.90); --card-border: rgba(15, 23, 42, 0.08);
+  --text: #162336; --text-muted: #465870; --text-dim: #6f829c;
+  --accent: #0284c7; --accent-soft: rgba(2, 132, 199, 0.11);
+  --danger: #e16552; --danger-soft: rgba(225, 101, 82, 0.12);
+  --success: #0f766e; --success-soft: rgba(15, 118, 110, 0.11);
+  --grid: transparent; --line: rgba(15, 23, 42, 0.08);
+  --track: rgba(15, 23, 42, 0.06); --muted-fill: #94a3b8;
+  --pill-bg: rgba(255, 255, 255, 0.92); --drawer-bg: rgba(241, 245, 249, 0.98);
+  --wm: transparent; --shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+  --card-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+  --sweep: rgba(255, 255, 255, 0.85);
+}
+/* Nền chuyển sắc nhẹ theo từng chặng slide (inspired by dir-key-nav-minimal) */
+html[data-style="story-timeline"][data-slide-idx="0"] { --bg: #edf4fb; --accent: #0284c7; --accent-soft: rgba(2, 132, 199, 0.12); }
+html[data-style="story-timeline"][data-slide-idx="1"] { --bg: #edf7f4; --accent: #059669; --accent-soft: rgba(5, 150, 105, 0.12); }
+html[data-style="story-timeline"][data-slide-idx="2"] { --bg: #f4f1fb; --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, 0.12); }
+html[data-style="story-timeline"][data-slide-idx="3"] { --bg: #fbf4ec; --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.12); }
+html[data-style="story-timeline"][data-slide-idx="4"] { --bg: #eef2f7; --accent: #0f766e; --accent-soft: rgba(15, 118, 110, 0.12); }
+
+html[data-style="story-timeline"][data-theme="dark"] {
+  --bg: #101824; --bg-panel: #182334;
+  --card-bg: rgba(24, 35, 52, 0.84); --card-border: rgba(148, 163, 184, 0.16);
+  --text: #e2e8f0; --text-muted: #94a3b8; --text-dim: #64748b;
+  --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.16);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.16);
+  --success: #2dd4bf; --success-soft: rgba(45, 212, 191, 0.16);
+  --line: rgba(148, 163, 184, 0.12); --track: rgba(148, 163, 184, 0.10);
+  --muted-fill: #64748b; --pill-bg: rgba(24, 35, 52, 0.92); --drawer-bg: rgba(16, 24, 36, 0.98);
+  --card-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.50);
+  --sweep: rgba(226, 232, 240, 0.16);
+}
+html[data-style="story-timeline"][data-theme="dark"][data-slide-idx="1"] { --bg: #0c1b18; --accent: #34d399; }
+html[data-style="story-timeline"][data-theme="dark"][data-slide-idx="2"] { --bg: #131326; --accent: #818cf8; }
+html[data-style="story-timeline"][data-theme="dark"][data-slide-idx="3"] { --bg: #1c1610; --accent: #fbbf24; }
+html[data-style="story-timeline"][data-theme="dark"][data-slide-idx="4"] { --bg: #111922; --accent: #2dd4bf; }
+
+html[data-style="story-timeline"] body::before { background-image: none; }
+html[data-style="story-timeline"] .watermark-num { display: none; }
+
+/* Thanh Stepper Hành Trình cố định trên đỉnh */
+html[data-style="story-timeline"] .top-chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; padding: 0 28px;
+  background: var(--pill-bg); border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(18px); z-index: 35;
+}
+html[data-style="story-timeline"] .tc-dots,
+html[data-style="story-timeline"] .tc-sec { display: none; }
+html[data-style="story-timeline"] .tc-brand { font-weight: 800; font-size: 13px; color: var(--text); letter-spacing: -.01em; max-width: 180px; }
+html[data-style="story-timeline"] .story-rail { display: flex; flex: 1; justify-content: flex-start; min-width: 0; max-width: calc(100vw - 280px); }
+html[data-style="story-timeline"] .tc-badge { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); }
+
+html[data-style="story-timeline"] .progress-track { top: 56px; height: 2px; }
+html[data-style="story-timeline"] .slide { padding: 76px 78px 84px; transform: translateX(48px); }
+html[data-style="story-timeline"] .slide.from-left { transform: translateX(-48px); }
+html[data-style="story-timeline"] .slide.active { transform: none; }
+
+/* Nút mũi tên nổi tròn mềm sát 2 mép màn hình */
+html[data-style="story-timeline"] .edge-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  position: fixed; top: 52%; transform: translateY(-50%); width: 44px; height: 44px;
+  border-radius: 50%; background: var(--card-bg); color: var(--text);
+  border: 1px solid var(--card-border); box-shadow: var(--shadow);
+  font-size: 18px; font-weight: 700; cursor: pointer; z-index: 35; transition: all .2s ease;
+}
+html[data-style="story-timeline"] .edge-btn:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
+html[data-style="story-timeline"] .edge-btn:disabled { opacity: .22; cursor: not-allowed; }
+html[data-style="story-timeline"] .edge-prev { left: 16px; }
+html[data-style="story-timeline"] .edge-next { right: 16px; }
+
+html[data-style="story-timeline"] .glass-card,
+html[data-style="story-timeline"] .kpi,
+html[data-style="story-timeline"] .tile,
+html[data-style="story-timeline"] .duo-a > .fig { border-radius: 20px; }
+html[data-style="story-timeline"] .control-pill { left: auto; right: 24px; bottom: 16px; transform: none; }
+html[data-style="story-timeline"] .style-menu { left: auto; right: 24px; transform: translateY(8px); }
+html[data-style="story-timeline"] .style-menu.open { transform: translateY(0); }
+
+@media (max-width: 900px) {
+  html[data-style="story-timeline"] .tc-brand,
+  html[data-style="story-timeline"] .tc-badge,
+  html[data-style="story-timeline"] .edge-btn { display: none; }
+  html[data-style="story-timeline"] .top-chrome { justify-content: center; padding: 0 12px; height: 48px; }
+  html[data-style="story-timeline"] .story-rail { max-width: calc(100vw - 24px); }
+  html[data-style="story-timeline"] .slide { padding: 62px 16px 86px; }
+  html[data-style="story-timeline"] .control-pill { left: 50%; right: auto; transform: translateX(-50%); }
+  html[data-style="story-timeline"] .style-menu { left: 50%; right: auto; transform: translateX(-50%) translateY(8px); }
+  html[data-style="story-timeline"] .style-menu.open { transform: translateX(-50%) translateY(0); }
+}

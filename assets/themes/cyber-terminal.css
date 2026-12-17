@@ -1,0 +1,90 @@
+/* ==========================================================================
+   THEME 05: CYBER TERMINAL OS (Cảm hứng: html-ppt-skill hermes-cyber-terminal)
+   Kiến trúc: Cửa sổ hệ điều hành đóng khung trung tâm có thanh tiêu đề ● ● ●,
+   nền Canvas Matrix Data Stream chạy nhẹ, dấu nhắc lệnh > và thanh Status Bar dưới đáy.
+   ========================================================================== */
+html[data-style="cyber-terminal"] {
+  --bg: #eef4f0; --bg-panel: #ffffff;
+  --card-bg: #ffffff; --card-border: rgba(22, 163, 74, 0.28);
+  --text: #0c1f13; --text-muted: #2e523a; --text-dim: #5c8068;
+  --accent: #16a34a; --accent-soft: rgba(22, 163, 74, 0.12);
+  --danger: #dc2626; --danger-soft: rgba(220, 38, 38, 0.11);
+  --success: #059669; --success-soft: rgba(5, 150, 105, 0.12);
+  --grid: transparent; --line: rgba(22, 163, 74, 0.16);
+  --track: rgba(22, 163, 74, 0.10); --muted-fill: #7ca389;
+  --pill-bg: #ffffff; --drawer-bg: #eef4f0;
+  --wm: transparent; --shadow: 0 12px 32px rgba(12, 31, 19, 0.14);
+  --card-shadow: none; --sweep: rgba(255, 255, 255, 0.78);
+}
+html[data-style="cyber-terminal"][data-theme="dark"] {
+  --bg: #050806; --bg-panel: #0b110d;
+  --card-bg: rgba(11, 19, 14, 0.88); --card-border: rgba(34, 197, 94, 0.30);
+  --text: #e2fae9; --text-muted: #8ab89a; --text-dim: #527860;
+  --accent: #22c55e; --accent-soft: rgba(34, 197, 94, 0.16);
+  --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+  --line: rgba(34, 197, 94, 0.18); --track: rgba(34, 197, 94, 0.11);
+  --muted-fill: #3d634a; --pill-bg: rgba(11, 17, 13, 0.95); --drawer-bg: rgba(5, 8, 6, 0.98);
+  --shadow: 0 22px 54px rgba(0, 0, 0, 0.82);
+  --card-shadow: inset 0 1px 0 rgba(34, 197, 94, 0.16);
+  --sweep: rgba(34, 197, 94, 0.24);
+}
+html[data-style="cyber-terminal"] body::before {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(34, 197, 94, 0.03) 3px, rgba(34, 197, 94, 0.03) 4px);
+  background-size: 100% 4px;
+}
+html[data-style="cyber-terminal"] body::after { background-image: none; }
+html[data-style="cyber-terminal"] .watermark-num { display: none; }
+
+/* Thanh tiêu đề cửa sổ OS trên cùng */
+html[data-style="cyber-terminal"] .top-chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0; height: 38px; padding: 0 18px;
+  background: var(--bg-panel); border-bottom: 1px solid var(--card-border);
+  z-index: 35; font-family: var(--font-mono); font-size: 11.5px;
+}
+html[data-style="cyber-terminal"] .tc-left { display: flex; align-items: center; gap: 10px; }
+html[data-style="cyber-terminal"] .tc-dots { display: inline-flex; gap: 6px; }
+html[data-style="cyber-terminal"] .tc-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+html[data-style="cyber-terminal"] .tc-dots i:nth-child(1) { background: #ef4444; }
+html[data-style="cyber-terminal"] .tc-dots i:nth-child(2) { background: #f59e0b; }
+html[data-style="cyber-terminal"] .tc-dots i:nth-child(3) { background: #22c55e; }
+html[data-style="cyber-terminal"] .tc-brand { color: var(--accent); font-weight: 800; }
+html[data-style="cyber-terminal"] .tc-brand::before { content: "agent@gbe:~/"; opacity: .6; }
+html[data-style="cyber-terminal"] .tc-sec { color: var(--text-dim); }
+html[data-style="cyber-terminal"] .tc-badge { color: var(--accent); font-weight: 800; }
+
+/* Thanh trạng thái kiểu Vim/Tmux full-width dưới đáy */
+html[data-style="cyber-terminal"] .bot-chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; left: 0; right: 0; bottom: 0; height: 32px; padding: 0 18px;
+  background: var(--bg-panel); border-top: 1px solid var(--card-border);
+  z-index: 35; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);
+}
+html[data-style="cyber-terminal"] .bc-mode {
+  background: var(--accent); color: #050806; padding: 2px 7px; border-radius: 3px; font-weight: 800; margin-right: 8px;
+}
+html[data-style="cyber-terminal"] .bc-mid { color: var(--accent); font-weight: 700; }
+
+html[data-style="cyber-terminal"] .progress-track { top: 38px; height: 2px; }
+html[data-style="cyber-terminal"] .slide { padding: 54px 44px 96px; transform: translateY(10px); transition: opacity .22s ease, transform .24s ease, visibility .22s; }
+html[data-style="cyber-terminal"] .slide.from-left { transform: translateY(-10px); }
+html[data-style="cyber-terminal"] .slide.active { transform: none; }
+
+/* Tiêu đề kiểu dấu nhắc lệnh > và hộp console */
+html[data-style="cyber-terminal"] .slide-title { font-family: var(--font-mono); font-size: clamp(22px, 2.7vw, 35px); letter-spacing: -.02em; }
+html[data-style="cyber-terminal"] .slide-title::before { content: "> "; color: var(--accent); }
+html[data-style="cyber-terminal"] .glass-card,
+html[data-style="cyber-terminal"] .kpi,
+html[data-style="cyber-terminal"] .tile,
+html[data-style="cyber-terminal"] .duo-a > .fig { border-radius: 4px; border-top: 2px solid var(--accent); }
+html[data-style="cyber-terminal"] .card-title { font-family: var(--font-mono); font-size: 15.5px; }
+
+html[data-style="cyber-terminal"] .control-pill { bottom: 42px; border-radius: 6px; padding: 4px 6px; }
+html[data-style="cyber-terminal"] .style-menu { bottom: 92px; }
+
+@media (max-width: 900px) {
+  html[data-style="cyber-terminal"] .bc-right,
+  html[data-style="cyber-terminal"] .tc-sec { display: none; }
+  html[data-style="cyber-terminal"] .slide { padding: 48px 14px 96px; }
+}

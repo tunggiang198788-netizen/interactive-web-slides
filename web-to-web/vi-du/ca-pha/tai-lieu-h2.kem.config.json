@@ -1,0 +1,74 @@
+{
+  "ten": "Tài liệu hướng dẫn dài",
+  "phan": {
+    "chon": "article > h2"
+  },
+  "bia": {
+    "chon": "#mo-dau",
+    "ten": "Mở đầu"
+  },
+  "trang": [
+    {
+      "id": "muc1",
+      "ten": "Chuẩn bị ca bán",
+      "nhan": "Phần 1 / 6",
+      "kem": [
+        "[id=\"muc1\"] ~ :not(h2):not(script):not(style):not([id=\"muc2\"] ~ *)"
+      ]
+    },
+    {
+      "id": "muc2",
+      "ten": "Nhận hàng",
+      "nhan": "Phần 2 / 6",
+      "kem": [
+        "[id=\"muc2\"] ~ :not(h2):not(script):not(style):not([id=\"muc3\"] ~ *)"
+      ]
+    },
+    {
+      "id": "muc3",
+      "ten": "Kiểm tồn kho",
+      "nhan": "Phần 3 / 6",
+      "kem": [
+        "[id=\"muc3\"] ~ :not(h2):not(script):not(style):not([id=\"muc4\"] ~ *)"
+      ]
+    },
+    {
+      "id": "muc4",
+      "ten": "Đối chiếu doanh số",
+      "nhan": "Phần 4 / 6",
+      "kem": [
+        "[id=\"muc4\"] ~ :not(h2):not(script):not(style):not([id=\"muc5\"] ~ *)"
+      ]
+    },
+    {
+      "id": "muc5",
+      "ten": "Bàn giao",
+      "nhan": "Phần 5 / 6",
+      "kem": [
+        "[id=\"muc5\"] ~ :not(h2):not(script):not(style):not([id=\"muc6\"] ~ *)"
+      ]
+    },
+    {
+      "id": "muc6",
+      "ten": "Rà soát cuối lượt",
+      "nhan": "Phần 6 / 6",
+      "kem": [
+        "[id=\"muc6\"] ~ :not(h2):not(script):not(style)"
+      ]
+    }
+  ],
+  "thanh_muc": {
+    "lien_ket": "nav a"
+  },
+  "bang": {
+    "chon": "table",
+    "khung": ".bang"
+  },
+  "so_lon": {
+    "chon": ".khong-dem-ma",
+    "co_toi_thieu": 19,
+    "dem": false
+  },
+  "cho_tai_ms": 100,
+  "cham_nhip": false
+}

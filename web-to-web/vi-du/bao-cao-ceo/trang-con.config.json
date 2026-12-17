@@ -1,0 +1,38 @@
+{
+  "ten": "Tổng hợp báo cáo CEO (trang Tailwind + ECharts, tự vẽ lại khi lọc công ty / đổi giao diện)",
+  "phan": { "chon": "#main > section", "dem_day": "#main" },
+  "trang": [
+    { "id": "ket-qua", "ten": "Xếp hạng 15 công ty", "nhan": "Mở đầu" },
+    { "id": "thanh-tuu", "ten": "Thành tựu CEO", "nhan": "Mở đầu" },
+    { "id": "tong-quan", "ten": "Tổng quan", "nhan": "Phần 1 / 11" },
+    { "id": "video", "ten": "Video đã làm", "nhan": "Phần 2 / 11" },
+    { "id": "tuan", "ten": "Dòng thời gian", "nhan": "Phần 3 / 11" },
+    { "id": "phien", "ten": "Phiên làm việc", "nhan": "Phần 4 / 11" },
+    { "id": "phuong-phap", "ten": "Phương pháp", "nhan": "Phần 5 / 11" },
+    { "id": "tinh-nang", "ten": "Tính năng mới", "nhan": "Phần 6 / 11" },
+    { "id": "bai-hoc", "ten": "Bài học", "nhan": "Phần 7 / 11" },
+    { "id": "vuong", "ten": "Vướng mắc", "nhan": "Phần 8 / 11" },
+    { "id": "chi-phi", "ten": "Chi phí", "nhan": "Phần 9 / 11" },
+    { "id": "ceo", "ten": "CEO tự điền", "nhan": "Phần 10 / 11" },
+    { "id": "so-lieu", "ten": "Số liệu gốc (JSON)", "nhan": "Phần 11 / 11" }
+  ],
+  "bia": { "chon": "body > header", "ten": "Tổng hợp toàn đoàn", "nhan": "Trang bìa", "an_kem": ["#main", "body > footer", ".sticky-shell"], "can_giua": true, "tru_cao": 196 },
+  "thanh_muc": { "lien_ket": "#nav a" },
+  "ghim_tren": ".sticky-shell",
+  "the": ".glass-card",
+  "dau_phan": "",
+  "o_so_phan": "span.font-mono",
+  "so_lon": { "chon": ".font-mono, .num, .tabular-nums", "co_toi_thieu": 19 },
+  "bang": { "chon": "table.data", "khung": ".tbl-wrap, [class*=\"overflow-x\"]", "khong_gay_nhan": true },
+  "go_emoji": true,
+  "bieu_do": { "ve_lai": true, "co_chu_toi_thieu": 13, "doi_chu": { "chua_xep": "Chưa xếp" }, "hien_du_ten_truc": true, "le_trai_tu_dong": true },
+  "mau": { "nhan": "#2563eb", "phu": "#06b6d4", "nen_noi": "var(--bg-elevated, #fff)", "chu": "var(--text-primary, #0f172a)", "vien": "var(--glass-border, rgba(15, 23, 42, .12))" },
+  "nen_quang": true,
+  "tuong_tac_goc": [
+    { "ten": "bấm thanh mục", "bam": "#nav a[href=\"#video\"]", "cho_ms": 1200, "mong": { "trang_dang_mo": "video" } },
+    { "ten": "lọc 1 công ty", "mo_trang": "video", "bam": "#cbar .cchip:nth-child(4)", "cho_ms": 2500, "mong": { "trang_dang_mo": "video", "co": "#cbar .cchip.on:nth-child(4)" } },
+    { "ten": "bỏ lọc", "mo_trang": "video", "bam": "#cbar .cchip[data-cid=\"*\"]", "cho_ms": 2000, "mong": { "trang_dang_mo": "video" } },
+    { "ten": "đổi giao diện", "mo_trang": "video", "bam": ".pick-theme[data-theme-id=\"slate-pro\"]", "cho_ms": 2500, "mong": { "trang_dang_mo": "video" } }
+  ],
+  "cho_tai_ms": 3000
+}

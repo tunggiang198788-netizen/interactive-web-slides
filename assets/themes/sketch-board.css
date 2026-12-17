@@ -1,0 +1,74 @@
+/* ==========================================================================
+   THEME 06: SKETCH WHITEBOARD (Cảm hứng: html-slides Excalidraw + Pin & Paper)
+   Kiến trúc: Bảng vẽ tay phòng chiến lược — nền chấm bi sổ tay, viền thẻ vẽ tay
+   bất đối xứng hữu cơ, thẻ KPI nghiêng nhẹ kiểu giấy note dán, gạch chân bút dạ.
+   ========================================================================== */
+html[data-style="sketch-board"] {
+  --bg: #fdfbf6; --bg-panel: #ffffff;
+  --card-bg: #ffffff; --card-border: #1e293b;
+  --text: #1e293b; --text-muted: #475569; --text-dim: #64748b;
+  --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.13);
+  --danger: #e11d48; --danger-soft: rgba(225, 29, 72, 0.12);
+  --success: #059669; --success-soft: rgba(5, 150, 105, 0.13);
+  --grid: rgba(30, 41, 59, 0.16); --line: rgba(30, 41, 59, 0.18);
+  --track: rgba(30, 41, 59, 0.08); --muted-fill: #94a3b8;
+  --pill-bg: #fffef9; --drawer-bg: #fdfbf6;
+  --wm: rgba(30, 41, 59, 0.10); --shadow: 4px 5px 0 rgba(30, 41, 59, 0.16);
+  --card-shadow: 3px 4px 0 rgba(30, 41, 59, 0.14);
+  --sweep: rgba(255, 255, 255, 0.72);
+  --sticky: #fef3c7;
+}
+html[data-style="sketch-board"][data-theme="dark"] {
+  --bg: #14171c; --bg-panel: #1d222b;
+  --card-bg: #1b2028; --card-border: #e2e8f0;
+  --text: #f1f5f9; --text-muted: #cbd5e1; --text-dim: #94a3b8;
+  --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.18);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.18);
+  --success: #34d399; --success-soft: rgba(52, 211, 153, 0.18);
+  --grid: rgba(226, 232, 240, 0.14); --line: rgba(226, 232, 240, 0.18);
+  --track: rgba(226, 232, 240, 0.10); --muted-fill: #64748b;
+  --pill-bg: #1d222b; --drawer-bg: #14171c;
+  --card-shadow: 3px 4px 0 rgba(96, 165, 250, 0.28);
+  --sweep: rgba(255, 255, 255, 0.16);
+  --sticky: #2c2818;
+}
+html[data-style="sketch-board"] body::before {
+  background-image: radial-gradient(var(--grid) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+}
+html[data-style="sketch-board"] body::after { background-image: none; }
+
+/* Gạch chân kiểu bút dạ quang dưới tiêu đề slide */
+html[data-style="sketch-board"] .slide-title {
+  display: inline-block;
+  background-image: linear-gradient(transparent 72%, rgba(250, 204, 21, 0.42) 72%, rgba(250, 204, 21, 0.42) 96%, transparent 96%);
+  padding-bottom: 2px;
+}
+html[data-style="sketch-board"][data-theme="dark"] .slide-title {
+  background-image: linear-gradient(transparent 76%, rgba(96, 165, 250, 0.30) 76%, rgba(96, 165, 250, 0.30) 96%, transparent 96%);
+}
+
+/* Viền vẽ tay hữu cơ bất đối xứng kiểu Excalidraw */
+html[data-style="sketch-board"] .glass-card,
+html[data-style="sketch-board"] .duo-a > .fig,
+html[data-style="sketch-board"] .tile,
+html[data-style="sketch-board"] .num-list li {
+  border-width: 2px;
+  border-radius: 22px 6px 20px 8px / 8px 20px 6px 22px;
+}
+html[data-style="sketch-board"] .duo-a > .fig { border-style: dashed; }
+
+/* Thẻ KPI dạng giấy note dán nghiêng nhẹ */
+html[data-style="sketch-board"] .kpi {
+  background: var(--sticky); border-width: 2px;
+  border-radius: 4px 18px 6px 14px / 14px 6px 18px 4px;
+  transform: rotate(-1.2deg);
+}
+html[data-style="sketch-board"] .kpi:nth-child(2n) { transform: rotate(1.1deg); background: var(--card-bg); }
+html[data-style="sketch-board"] .callout {
+  background: var(--sticky); border: 2px solid var(--card-border); border-left-width: 5px;
+  border-radius: 14px 4px 16px 6px / 6px 16px 4px 14px;
+}
+html[data-style="sketch-board"] .control-pill {
+  border-width: 2px; border-radius: 24px 8px 22px 10px / 10px 22px 8px 24px;
+}

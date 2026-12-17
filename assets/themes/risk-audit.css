@@ -1,0 +1,91 @@
+/* ==========================================================================
+   THEME 07: RISK AUDIT SWISS (Cảm hứng: html-ppt-skill testing-safety-alert + Swiss)
+   Kiến trúc: Thanh tiến độ chạy DỌC sát mép trái + dải cảnh báo chéo mảnh trên đỉnh +
+   số slide KHỔNG LỒ 135px đóng góc trên phải + khối tiêu điểm đen-trắng sắc bén.
+   ========================================================================== */
+html[data-style="risk-audit"] {
+  --bg: #ffffff; --bg-panel: #f6f6f7;
+  --card-bg: #ffffff; --card-border: #111113;
+  --text: #111113; --text-muted: #3f3f46; --text-dim: #71717a;
+  --accent: #dc2626; --accent-soft: rgba(220, 38, 38, 0.09);
+  --danger: #b91c1c; --danger-soft: rgba(185, 28, 28, 0.11);
+  --success: #047857; --success-soft: rgba(4, 120, 87, 0.10);
+  --grid: transparent; --line: rgba(17, 17, 19, 0.14);
+  --track: rgba(17, 17, 19, 0.09); --muted-fill: #a1a1aa;
+  --pill-bg: #111113; --drawer-bg: #ffffff;
+  --wm: transparent; --shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  --card-shadow: none; --sweep: rgba(255, 255, 255, 0.85);
+}
+html[data-style="risk-audit"][data-theme="dark"] {
+  --bg: #0c0c0e; --bg-panel: #151518;
+  --card-bg: #121215; --card-border: rgba(255, 255, 255, 0.24);
+  --text: #fafafa; --text-muted: #b4b4bc; --text-dim: #7c7c85;
+  --accent: #f43f5e; --accent-soft: rgba(244, 63, 94, 0.16);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.16);
+  --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+  --line: rgba(255, 255, 255, 0.14); --track: rgba(255, 255, 255, 0.10);
+  --muted-fill: #63636c; --pill-bg: #fafafa; --drawer-bg: #0c0c0e;
+  --sweep: rgba(255, 255, 255, 0.18);
+}
+/* Dải sọc cảnh báo mỏng 6px chạy suốt đỉnh màn hình */
+html[data-style="risk-audit"] body::before {
+  inset: 0 0 auto 0; height: 6px;
+  background-image: repeating-linear-gradient(-45deg, var(--accent) 0, var(--accent) 10px, var(--text) 10px, var(--text) 20px);
+  background-size: auto;
+}
+html[data-style="risk-audit"] body::after { background-image: none; }
+html[data-style="risk-audit"] .watermark-num { display: none; }
+
+/* Thanh tiến độ xoay DỌC chạy sát mép trái màn hình */
+html[data-style="risk-audit"] .progress-track {
+  top: 6px; bottom: 0; left: 0; right: auto; width: 7px; height: auto;
+}
+html[data-style="risk-audit"] .progress-fill {
+  width: 100% !important; height: var(--prog, 20%); transition: height .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Đầu slide kiểu áp phích Thụy Sĩ: đường kẻ đen dày 4px + số trang KHỔNG LỒ bên phải */
+html[data-style="risk-audit"] .slide { padding: 36px 52px 86px 64px; transform: translateX(64px); }
+html[data-style="risk-audit"] .slide.from-left { transform: translateX(-64px); }
+html[data-style="risk-audit"] .slide.active { transform: none; }
+html[data-style="risk-audit"] .slide-head {
+  position: relative; padding-bottom: 16px; margin-bottom: 18px;
+  border-bottom: 4px solid var(--text); padding-right: 170px;
+}
+html[data-style="risk-audit"] .slide-idx {
+  display: block; position: absolute; right: 0; bottom: 6px;
+  font-family: var(--font-mono); font-size: clamp(78px, 10vw, 134px);
+  font-weight: 800; line-height: .82; color: var(--accent); letter-spacing: -.06em; opacity: .92;
+}
+html[data-style="risk-audit"] .slide-title { text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(22px, 2.7vw, 35px); }
+
+/* Mọi góc vuông tuyệt đối 0px + khối callout đảo ngược đen-trắng nổi bật */
+html[data-style="risk-audit"] .glass-card,
+html[data-style="risk-audit"] .kpi,
+html[data-style="risk-audit"] .tile,
+html[data-style="risk-audit"] .duo-a > .fig,
+html[data-style="risk-audit"] .num-list li { border-radius: 0; border-width: 1.5px; }
+html[data-style="risk-audit"] .glass-card { border-top: 4px solid var(--accent); }
+html[data-style="risk-audit"] .callout {
+  background: var(--text); color: var(--bg); border-left: 6px solid var(--accent); border-radius: 0;
+}
+html[data-style="risk-audit"] .callout b { color: var(--bg); }
+
+/* Thanh điều hướng khối vuông tương phản đặt góc dưới phải */
+html[data-style="risk-audit"] .control-pill {
+  left: auto; right: 32px; bottom: 18px; transform: none; border-radius: 0; border: 2px solid var(--text);
+}
+html[data-style="risk-audit"] .control-pill .pill-btn,
+html[data-style="risk-audit"] .control-pill .slide-counter { color: var(--bg); }
+html[data-style="risk-audit"] .control-pill .pill-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+html[data-style="risk-audit"] .style-menu { left: auto; right: 32px; transform: translateY(8px); border-radius: 0; border-width: 2px; }
+html[data-style="risk-audit"] .style-menu.open { transform: translateY(0); }
+
+@media (max-width: 900px) {
+  html[data-style="risk-audit"] .slide { padding: 26px 16px 86px 22px; }
+  html[data-style="risk-audit"] .slide-head { padding-right: 0; }
+  html[data-style="risk-audit"] .slide-idx { display: none; }
+  html[data-style="risk-audit"] .control-pill { left: 50%; right: auto; transform: translateX(-50%); }
+  html[data-style="risk-audit"] .style-menu { left: 50%; right: auto; transform: translateX(-50%) translateY(8px); }
+  html[data-style="risk-audit"] .style-menu.open { transform: translateX(-50%) translateY(0); }
+}

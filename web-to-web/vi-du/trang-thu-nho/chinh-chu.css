@@ -1,0 +1,7 @@
+/* Chỉnh chữ và sắp xếp riêng cho trang thử nhỏ. Mọi luật bắt đầu bằng html.fx-on để gỡ lớp là về y trang gốc. */
+html.fx-on header.dau h1 { text-wrap: balance; }
+html.fx-on main > section.fx-cur { margin-top: 20px; }
+html.fx-on th { font-size: 13px; }
+@media (max-width: 700px) {
+  html.fx-on .dau-phan h2 { font-size: 19px; line-height: 1.3; }
+}

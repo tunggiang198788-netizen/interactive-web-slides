@@ -1,0 +1,64 @@
+/* Chỉnh chữ và sắp xếp riêng cho trang "Tổng hợp báo cáo CEO" (17/11/2026). Trang gốc không chép vào repo.
+   Mọi luật bắt đầu bằng html.fx-on: gỡ lớp là về y trang gốc. Phần chung (chia trang, hiệu ứng) nằm ở lop/fx.css. */
+html.fx-on { --fx-font: Inter, system-ui, sans-serif; --fx-font-nhan: "JetBrains Mono", ui-monospace, monospace; }
+html.fx-on #main > section.fx-cur { margin-top: 0 !important; }
+#fx-aura i:nth-child(1) { background: #3b82f6; }
+#fx-aura i:nth-child(2) { background: #10b981; }
+#fx-ctl .fx-lab b { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+/* ===== CHỈNH CHỮ VÀ SẮP XẾP (17/11, Giang: "chỉnh bố cục font chữ sắp xếp rồi rà soát giao diện") =====
+   Thang chữ 5 bậc: 13 (nhãn, thẻ tên, đầu bảng) · 14,5 (thân, ô bảng) · 16 (tiêu đề thẻ) · 24 (tiêu đề phần, số lớn) · 30 (tiêu đề trang, số đầu trang).
+   Trang gốc dùng 12 cỡ, 70% chữ dưới 13px. */
+html.fx-on body { font-size: 14.5px; }
+html.fx-on [class*="text-[10"], html.fx-on [class*="text-[11"], html.fx-on [class*="text-xs"], html.fx-on .co-badge, html.fx-on .cchip, html.fx-on .cchip .cnt, html.fx-on .fchip,
+html.fx-on .theme-btn, html.fx-on table.data th { font-size: 13px !important; line-height: 1.45 !important; }
+html.fx-on [class*="text-[12"], html.fx-on [class*="text-[13"], html.fx-on [class*="text-sm"], html.fx-on table.data, html.fx-on .nav-pill, html.fx-on .more-btn { font-size: 14.5px !important; line-height: 1.5 !important; }
+html.fx-on [class*="text-base"], html.fx-on [class*="text-lg"] { font-size: 16px !important; line-height: 1.4 !important; }
+html.fx-on [class*="text-xl"], html.fx-on [class*="text-2xl"] { font-size: 24px !important; line-height: 1.25 !important; }
+html.fx-on [class*="text-3xl"], html.fx-on [class*="text-4xl"], html.fx-on [class*="text-5xl"] { font-size: 30px !important; line-height: 1.2 !important; }
+html.fx-on h1, html.fx-on h2 { text-wrap: balance; }
+/* nhãn in hoa li ti → chữ thường, không giãn chữ */
+html.fx-on .uppercase, html.fx-on table.data th { text-transform: none !important; letter-spacing: 0 !important; }
+/* bóng đổ nhẹ lại, nút không bóng không quầng */
+html.fx-on .glass-card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 3px 8px -4px rgba(15, 23, 42, .06) !important; }
+html.fx-on button, html.fx-on .nav-pill, html.fx-on .cchip, html.fx-on .theme-btn, html.fx-on .more-btn { box-shadow: none !important; }
+/* thẻ tên, nhãn ngắn trong bảng không gãy dòng */
+html.fx-on .co-badge { white-space: nowrap; }
+html.fx-on table.data td, html.fx-on table.data th { padding-top: 11px; padding-bottom: 11px; }
+/* bảng số: giữ 13px như trang gốc để đủ cột trong khung, không phải kéo ngang (chữ to hơn làm 2 bảng tràn, cột cuối bị cắt) */
+html.fx-on table.data, html.fx-on table.data [class*="text-sm"], html.fx-on table.data [class*="text-[12"], html.fx-on table.data [class*="text-[13"] { font-size: 13px !important; line-height: 1.45 !important; }
+html.fx-on table.data [class*="text-[10"], html.fx-on table.data [class*="text-[11"], html.fx-on table.data .co-badge { font-size: 12px !important; }
+html.fx-on table.data td, html.fx-on table.data th { padding-left: 8px; padding-right: 8px; }
+/* thanh dính trên đầu: nút giao diện chỉ còn chấm màu (rê chuột thấy tên) để đủ chỗ cho 13 mục; hàng công ty xuống dòng thay vì bị cắt ở mép */
+html.fx-on #sticky-theme-box .theme-switcher > span, html.fx-on #sticky-theme-box .theme-btn > span:not(.theme-dot) { display: none !important; }
+html.fx-on #sticky-theme-box .theme-btn { padding: 7px 9px; }
+@media (min-width: 641px) {
+  html.fx-on .cbar-shell { padding: 0 24px; }
+  html.fx-on #cbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-left: 0 !important; padding-right: 0 !important; max-width: 1392px; }
+  html.fx-on #cbar::-webkit-scrollbar { display: none; }
+  html.fx-on #cbar > * { flex-shrink: 0; }
+  html.fx-on #cbar > div:last-child { position: sticky; right: 0; margin-left: auto; padding-left: 16px; background: var(--bg-elevated, #fff); }
+}
+/* nhãn dài trong bảng (gói Claude…): thành 1 khối gọn 2 dòng, không gãy 5 dòng */
+html.fx-on table.data td span[class*="font-mono"]:not(.fx-nowrap) { display: inline-block; min-width: 150px; max-width: 250px; text-align: left; white-space: normal; }
+/* thẻ chú thích dưới 4 số đầu trang: 1 dòng, chữ thường (không gãy 2 dòng trong khung rộng) */
+html.fx-on body > header .glass-card [class*="inline-flex"][class*="text-xs"] { white-space: nowrap; font-family: Inter, system-ui, sans-serif !important; font-variant-numeric: tabular-nums; }
+/* icon ở thẻ số đầu trang: bỏ ô tô màu, 1 màu chung */
+html.fx-on .fx-ico { background: transparent !important; border-color: transparent !important; box-shadow: none !important; color: #2563eb !important; }
+html.fx-on .fx-ico svg { color: inherit !important; }
+/* chữ chàm ngả tím của giao diện sáng → xanh đậm cùng họ với màu nhấn của trang (số "video final", thẻ đếm) */
+html.fx-on.theme-light [class*="text-indigo"], html.fx-on.theme-light .badge-indigo { color: #2740b8 !important; }
+@media (max-width: 640px) {
+  html.fx-on h1 { font-size: 24px !important; } html.fx-on #main h2 { font-size: 19px !important; line-height: 1.3 !important; }
+  html.fx-on [class*="text-xl"], html.fx-on [class*="text-2xl"], html.fx-on [class*="text-3xl"], html.fx-on [class*="text-4xl"] { font-size: 22px !important; }
+  html.fx-on body > header .fx-ico { display: none !important; }
+  html.fx-on #cbar { padding-right: 20px; }
+  /* điện thoại: bảng vốn phải kéo ngang; thu đệm ô để không phải kéo xa hơn trang gốc */
+  html.fx-on table.data td, html.fx-on table.data th { padding-left: 4px; padding-right: 4px; }
+}
+/* điện thoại: hàng nút chọn giao diện của trang gốc tràn ngang → cho xuống dòng */
+@media (max-width: 640px) {
+  html.fx-on body > header .theme-switcher { flex-wrap: wrap; max-width: 100%; }
+  html.fx-on #nav { min-width: 0; flex: 1 1 0; }
+  html.fx-on #sticky-theme-box { flex: 0 1 42%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  html.fx-on #sticky-theme-box::-webkit-scrollbar { display: none; }
+}

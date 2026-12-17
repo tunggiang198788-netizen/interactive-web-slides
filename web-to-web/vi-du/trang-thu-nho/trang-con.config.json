@@ -1,0 +1,27 @@
+{
+  "ten": "Trang thử nhỏ (báo cáo quý cửa hàng mẫu)",
+  "phan": { "chon": "#noi-dung > section", "dem_day": "#noi-dung" },
+  "trang": [
+    { "id": "tong-quan", "ten": "Tổng quan", "nhan": "Phần 1 / 4" },
+    { "id": "doanh-thu", "ten": "Doanh thu theo tháng", "nhan": "Phần 2 / 4" },
+    { "id": "san-pham", "ten": "Sản phẩm bán chạy", "nhan": "Phần 3 / 4" },
+    { "id": "viec-tiep", "ten": "Việc tiếp theo", "nhan": "Phần 4 / 4" }
+  ],
+  "bia": { "chon": "body > header", "ten": "Báo cáo quý cửa hàng mẫu", "nhan": "Trang bìa", "an_kem": ["#noi-dung", "body > footer", "nav.ghim"], "can_giua": true, "tru_cao": 150 },
+  "thanh_muc": { "lien_ket": "#nav a" },
+  "ghim_tren": "nav.ghim",
+  "the": ".o",
+  "dau_phan": ".dau-phan",
+  "o_so_phan": ".thu",
+  "so_lon": { "chon": ".so", "co_toi_thieu": 19 },
+  "bang": { "chon": "table", "khung": ".khung-bang", "khong_gay_nhan": false },
+  "go_emoji": true,
+  "bieu_do": { "ve_lai": true, "co_chu_toi_thieu": 0, "doi_chu": {}, "hien_du_ten_truc": false, "le_trai_tu_dong": false },
+  "mau": { "nhan": "#0f766e", "phu": "#0ea5a4", "nen_noi": "#ffffff", "chu": "#16202e", "vien": "#e2e6ec" },
+  "nen_quang": true,
+  "tuong_tac_goc": [
+    { "ten": "lọc quý 3", "mo_trang": "doanh-thu", "bam": "#loc button[data-q=\"3\"]", "cho_ms": 700, "mong": { "trang_dang_mo": "doanh-thu", "co": "#loc button.bat[data-q=\"3\"]" } },
+    { "ten": "bấm thanh mục", "bam": "#nav a[href=\"#san-pham\"]", "cho_ms": 600, "mong": { "trang_dang_mo": "san-pham" } }
+  ],
+  "cho_tai_ms": 800
+}

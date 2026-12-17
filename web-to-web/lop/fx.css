@@ -1,0 +1,90 @@
+/* web-to-web V4 · lõi hiệu ứng dùng chung. KHÔNG chứa tên lớp của trang nào: luật phụ thuộc bộ chọn do lệnh dựng sinh từ cấu hình.
+   Màu lấy từ biến --fx-a (nhấn), --fx-b (phụ), --fx-surface / --fx-ink / --fx-line (thanh nút nổi).
+   Chữ của nút nổi theo phông của trang gốc; muốn đổi thì đặt --fx-font, --fx-font-nhan trong chinh-chu.css.
+   Lõi không có @media (prefers-reduced-motion): chỉ lớp fx-still mới dừng chuyển động. */
+html.fx-on body { isolation: isolate; overflow-anchor: none; }
+
+/* nền: 2 quầng màu trôi chậm */
+#fx-aura { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+#fx-aura i { position: absolute; width: 46vw; height: 46vw; border-radius: 50%; filter: blur(90px); opacity: .2; }
+#fx-aura i:nth-child(1) { left: -10vw; top: -12vw; background: var(--fx-a); animation: fxDriftA 26s ease-in-out infinite alternate; }
+#fx-aura i:nth-child(2) { right: -12vw; bottom: -16vw; background: var(--fx-b); animation: fxDriftB 32s ease-in-out infinite alternate; }
+@keyframes fxDriftA { to { transform: translate(18vw, 10vw) scale(1.15); } }
+@keyframes fxDriftB { to { transform: translate(-16vw, -12vw) scale(1.1); } }
+
+/* khối hiện dần khi vào trang */
+.fx-up { animation: fxUp .62s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--fx-i, 0) * 45ms); }
+@keyframes fxUp { from { opacity: 0; transform: translateY(22px) scale(.985); } }
+
+/* thanh mọc ra từ trái + vệt sáng lướt */
+.fx-bar { transform-origin: left center; animation: fxGrow 1s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--fx-i, 0) * 45ms + .3s); }
+@keyframes fxGrow { from { transform: scaleX(0); } }
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); /* taste-skill-ignore: vệt sáng lướt cần mép mềm */ transform: translateX(-120%); animation: fxShine 3.6s ease-in-out infinite; animation-delay: calc(var(--fx-i, 0) * 180ms + 1.4s); }
+@keyframes fxShine { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+
+/* chấm nhịp đập ở góc thẻ */
+.fx-live { position: absolute; top: 14px; right: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--fx-c, var(--fx-a)); pointer-events: none; animation: fxBeat 2.6s ease-in-out infinite; animation-delay: calc(var(--fx-i, 0) * 260ms); }
+.fx-live::before, .fx-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--fx-c, var(--fx-a)); opacity: 0; animation: fxRing 2.6s ease-out infinite; animation-delay: inherit; }
+.fx-live::after { animation-name: fxRing2; }
+@keyframes fxBeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.35); } 30% { transform: scale(1); } }
+@keyframes fxRing { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(3.6); opacity: 0; } }
+@keyframes fxRing2 { 0%, 18% { transform: scale(1); opacity: 0; } 20% { opacity: .5; } 90%, 100% { transform: scale(3.6); opacity: 0; } }
+
+/* đường ray dưới tiêu đề phần: nét vẽ dần + chấm sáng chạy */
+.fx-head { position: relative; border-bottom-color: transparent !important; }
+/* v3.10: đầu phần là chính thẻ tiêu đề (không có lề dưới riêng) thì ray nằm sát chân chữ, cắt dấu nặng / chữ g, y (chấm mù 17/11: cả 4 bản dính).
+   Chừa đáy cho ray. Đầu phần là khối bọc thì tự khai `dau_phan` là khối bọc cả tiêu đề + dòng phụ để ray nằm dưới cả khối. */
+html.fx-on :is(h1, h2, h3, h4, h5, h6).fx-head { padding-bottom: max(.42em, 7px) !important; }
+.fx-rail { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--fx-a); opacity: .85; transform-origin: left center; animation: fxGrow 1.2s cubic-bezier(.22, 1, .36, 1) backwards; }
+.fx-rail i { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--fx-a), 0 0 14px 4px color-mix(in srgb, var(--fx-a) 55%, transparent); /* taste-skill-ignore: quầng của chấm sáng chạy */ animation: fxRun 7s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: 1.1s; opacity: 0; }
+@keyframes fxRun { 0% { left: 0; opacity: 0; } 6% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+.fx-no { outline: 6px solid transparent; animation: fxGlow 3.2s ease-in-out infinite; }
+@keyframes fxGlow { 0%, 100% { outline-color: transparent; } 50% { outline-color: color-mix(in srgb, var(--fx-a) 22%, transparent); } }
+.fx-ico svg, .fx-head :is(h1, h2, h3) svg { animation: fxFloat 4.2s ease-in-out infinite; animation-delay: inherit; transform-origin: 50% 60%; }
+@keyframes fxFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-8deg); } }
+
+/* biểu đồ SVG vẽ tay: cột mọc lên, thanh mọc ngang, cột cao nhất thở sáng tối (không co giãn: hình luôn đúng tỷ lệ số) */
+.fx-vbar { transform-box: fill-box; transform-origin: 50% 100%; animation: fxRise .9s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--fx-i, 0) * 70ms + .15s); }
+.fx-hbar { transform-box: fill-box; transform-origin: 0 50%; animation: fxGrow .9s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--fx-i, 0) * 70ms + .15s); }
+@keyframes fxRise { from { transform: scaleY(0); } }
+.fx-peak { animation: fxRise .9s cubic-bezier(.22, 1, .36, 1) backwards, fxBreath 2.8s ease-in-out 1.4s infinite; animation-delay: calc(var(--fx-i, 0) * 70ms + .15s), 1.4s; }
+.fx-hbar.fx-peak { animation-name: fxGrow, fxBreath; }
+@keyframes fxBreath { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+
+/* thanh điều khiển dưới đáy + vạch tiến độ trên đỉnh */
+#fx-prog { position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 2147483000; pointer-events: none; direction: ltr; }
+#fx-prog i { display: block; height: 100%; width: 0; background: var(--fx-a); border-radius: 0 3px 3px 0; transition: width .5s cubic-bezier(.22, 1, .36, 1); }
+#fx-ctl { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2147482000; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; max-width: calc(100vw - 16px);
+  background: color-mix(in srgb, var(--fx-surface, #fff) 88%, transparent); border: 1px solid var(--fx-line, rgba(15, 23, 42, .12)); /* taste-skill-ignore: thanh nổi cần viền */
+  box-shadow: 0 4px 14px -6px rgba(2, 6, 23, .18); /* taste-skill-ignore: thanh nổi đè lên nội dung */
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); /* taste-skill-ignore: thanh nổi duy nhất */
+  font-family: var(--fx-font, inherit); color: var(--fx-ink, #0f172a); direction: ltr; /* trang dir=rtl: nút "Trang sau" vẫn ở bên phải */ }
+#fx-ctl button { width: 40px; height: 40px; border-radius: 50%; border: 0; margin: 0; padding: 0; cursor: pointer; font-family: inherit; font-size: 18px; line-height: 1; color: inherit; background: transparent; transition: background .2s, transform .2s; }
+#fx-ctl button:hover { background: color-mix(in srgb, var(--fx-a) 14%, transparent); }
+#fx-ctl button:active { transform: scale(.92); }
+#fx-ctl button:focus-visible { outline: 2px solid var(--fx-a); outline-offset: 2px; }
+#fx-ctl button[data-fx="next"] { background: var(--fx-a); color: #fff; width: auto; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+#fx-ctl button[data-fx="next"] em { font-style: normal; }
+#fx-ctl button[data-fx="next"] span { display: inline-block; animation: fxNudge 2.4s ease-in-out infinite; /* chu kỳ lặp ≥ 2,3 s */ }
+#fx-ctl button[disabled] { opacity: .35; cursor: default; }
+@keyframes fxNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+#fx-ctl .fx-lab { padding: 0 12px; text-align: center; min-width: 190px; line-height: 1.25; }
+#fx-ctl .fx-lab b { display: block; white-space: nowrap; font-family: var(--fx-font-nhan, inherit); font-weight: 600; font-size: 12px; line-height: 1.3; color: var(--fx-a); }
+#fx-ctl .fx-lab span { display: block; font-size: 13.5px; font-weight: 600; white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  #fx-ctl { bottom: 10px; } #fx-ctl .fx-lab { min-width: 0; padding: 0 4px; } #fx-ctl .fx-lab span { max-width: 38vw; }
+  #fx-ctl button[data-fx="next"] em { display: none; }
+}
+
+/* nhãn ngắn trong bảng không gãy dòng (chỉ khi cấu hình bật bang.khong_gay_nhan) */
+html.fx-on td .fx-nowrap { white-space: nowrap; }
+
+/* đứng yên: dùng khi cần so bố cục hoặc người xem muốn tắt chuyển động.
+   V4: chỉ dừng chuyển động của LỚP THÊM (các lớp fx-*, #fx-*); animation / transition riêng của trang gốc giữ nguyên.
+   (.fx-up, .fx-bar, .fx-no… tự đặt animation đè lên của trang, nên tắt ở chúng không mất gì của trang; ganLen không gắn .fx-up lên khối có animation riêng.) */
+html.fx-still :is(.fx-up, .fx-bar, .fx-live, .fx-rail, .fx-rail i, .fx-no, .fx-ico svg, .fx-head :is(h1, h2, h3) svg, .fx-vbar, .fx-hbar, .fx-peak, #fx-aura i, #fx-ctl button span),
+html.fx-still :is(.fx-shine, .fx-live)::before, html.fx-still :is(.fx-shine, .fx-live)::after { animation: none !important; }
+html.fx-still :is(.fx-draw, #fx-prog i, #fx-ctl, #fx-ctl button) { transition: none !important; }
+
+/* phan.vua_man: phần đang mở co vào vùng nhìn thấy (--fx-vua do lõi đo; luật theo bộ chọn phần do lệnh dựng sinh) */

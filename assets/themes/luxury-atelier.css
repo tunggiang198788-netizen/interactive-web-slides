@@ -1,0 +1,82 @@
+/* ==========================================================================
+   THEME 09: LUXURY ATELIER (Cảm hứng: frontend-slides Signal + Pink Script Luxe)
+   Kiến trúc: Khung viền kép vàng champagne bao quanh toàn màn hình + hạt bụi vàng
+   chuyển động chậm + TIÊU ĐỀ CĂN GIỮA ĐỐI XỨNG TUYỆT ĐỐI + chữ serif sang trọng.
+   ========================================================================== */
+html[data-style="luxury-atelier"] {
+  --bg: #faf7f2; --bg-panel: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.90); --card-border: rgba(154, 111, 40, 0.28);
+  --text: #1c1915; --text-muted: #5c5347; --text-dim: #8a7e6e;
+  --accent: #9a6f28; --accent-soft: rgba(154, 111, 40, 0.11);
+  --danger: #9f1239; --danger-soft: rgba(159, 18, 57, 0.10);
+  --success: #0f766e; --success-soft: rgba(15, 118, 110, 0.11);
+  --grid: transparent; --line: rgba(154, 111, 40, 0.18);
+  --track: rgba(154, 111, 40, 0.09); --muted-fill: #b8aa96;
+  --pill-bg: rgba(255, 255, 255, 0.92); --drawer-bg: rgba(250, 247, 242, 0.98);
+  --wm: transparent; --shadow: 0 14px 36px rgba(28, 25, 21, 0.12);
+  --card-shadow: 0 6px 24px -12px rgba(28, 25, 21, 0.10);
+  --sweep: rgba(255, 255, 255, 0.78);
+}
+html[data-style="luxury-atelier"][data-theme="dark"] {
+  --bg: #0b0a09; --bg-panel: #141210;
+  --card-bg: rgba(22, 19, 16, 0.84); --card-border: rgba(212, 166, 86, 0.30);
+  --text: #f6f0e6; --text-muted: #b8ad9d; --text-dim: #807567;
+  --accent: #d4a656; --accent-soft: rgba(212, 166, 86, 0.15);
+  --danger: #f43f5e; --danger-soft: rgba(244, 63, 94, 0.14);
+  --success: #5fa8a0; --success-soft: rgba(95, 168, 160, 0.16);
+  --line: rgba(212, 166, 86, 0.18); --track: rgba(212, 166, 86, 0.10);
+  --muted-fill: #6e6456; --pill-bg: rgba(18, 16, 14, 0.88); --drawer-bg: rgba(11, 10, 9, 0.98);
+  --shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+  --card-shadow: inset 0 1px 0 rgba(212, 166, 86, 0.16);
+  --sweep: rgba(212, 166, 86, 0.22);
+}
+html[data-style="luxury-atelier"] body::before {
+  background-image: radial-gradient(48% 36% at 50% 0%, var(--accent-soft), transparent 72%);
+  background-size: 100% 100%;
+}
+html[data-style="luxury-atelier"] body::after { background-image: none; }
+html[data-style="luxury-atelier"] .watermark-num { display: none; }
+
+/* Khung viền kép vàng champagne bao 4 cạnh màn hình */
+html[data-style="luxury-atelier"] .cad-chrome {
+  display: block; position: fixed; inset: 0; pointer-events: none; z-index: 25;
+}
+html[data-style="luxury-atelier"] .cad-coords-x,
+html[data-style="luxury-atelier"] .cad-coords-y,
+html[data-style="luxury-atelier"] .cad-titleblock { display: none; }
+html[data-style="luxury-atelier"] .cad-border {
+  position: absolute; inset: 16px; border: 1px solid var(--card-border);
+  box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7px var(--line);
+}
+
+/* Chuyển cảnh mờ sang trọng chậm rãi (Luxury Slow Fade) */
+html[data-style="luxury-atelier"] .slide { padding: 34px 66px 82px; transform: scale(1.02); transition: opacity .55s ease, transform .6s cubic-bezier(.22, 1, .36, 1), visibility .55s; }
+html[data-style="luxury-atelier"] .slide.from-left { transform: scale(.98); }
+html[data-style="luxury-atelier"] .slide.active { transform: none; }
+
+/* Tiêu đề CĂN GIỮA đối xứng tuyệt đối kèm vạch vàng 2 bên */
+html[data-style="luxury-atelier"] .slide-head {
+  text-align: center; display: flex; flex-direction: column; align-items: center;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+html[data-style="luxury-atelier"] .section-tag::before,
+html[data-style="luxury-atelier"] .section-tag::after {
+  content: ""; width: 28px; height: 1px; background: var(--accent); display: inline-block;
+}
+html[data-style="luxury-atelier"] .slide-title {
+  font-family: "Times New Roman", Cambria, var(--font-sans); font-weight: 700;
+  font-size: clamp(26px, 3.2vw, 42px); letter-spacing: .01em; max-width: 920px; margin-bottom: 6px;
+}
+html[data-style="luxury-atelier"] .slide-subtitle { text-align: center; max-width: 720px; }
+html[data-style="luxury-atelier"] .glass-card,
+html[data-style="luxury-atelier"] .kpi,
+html[data-style="luxury-atelier"] .tile,
+html[data-style="luxury-atelier"] .duo-a > .fig { border-radius: 6px; }
+html[data-style="luxury-atelier"] .control-pill { bottom: 26px; background: var(--pill-bg); }
+
+@media (max-width: 900px) {
+  html[data-style="luxury-atelier"] .cad-border { inset: 8px; }
+  html[data-style="luxury-atelier"] .slide { padding: 28px 18px 86px; }
+  html[data-style="luxury-atelier"] .section-tag::before,
+  html[data-style="luxury-atelier"] .section-tag::after { display: none; }
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trang-con.config.json (web-to-web V4)",
+  "type": "object",
+  "required": ["ten", "phan", "trang"],
+  "additionalProperties": false,
+  "$defs": {
+    "chon": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^{}<;]+$" },
+    "chon_rong": { "type": "string", "maxLength": 300, "pattern": "^[^{}<;]*$" },
+    "mau": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[^{}<;]+$" }
+  },
+  "properties": {
+    "ten": { "type": "string", "minLength": 1 },
+    "phan": {
+      "type": "object", "required": ["chon"], "additionalProperties": false,
+      "properties": { "chon": { "$ref": "#/$defs/chon" }, "dem_day": { "$ref": "#/$defs/chon_rong" }, "vua_man": { "oneOf": [ { "type": "boolean" }, { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } ], "description": "V4.1: true = mọi phần; danh sách id = chỉ các phần thật sự cao bằng màn (vd [\"cac-buoc\"]). Phần đang mở co vào vùng nhìn thấy (cao màn trừ thanh ghim, nút nổi, thanh cố định đáy). KHÔNG bật cho phần ngắn: sẽ bị kéo giãn trống." } }
+    },
+    "trang": {
+      "type": "array", "minItems": 2, "maxItems": 60,
+      "items": {
+        "type": "object", "required": ["ten"], "additionalProperties": false,
+        "anyOf": [{ "required": ["id"] }, { "required": ["chon"] }],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "chon": { "$ref": "#/$defs/chon" },
+          "ten": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "nhan": { "type": "string", "maxLength": 40 },
+          "kem": { "type": "array", "items": { "$ref": "#/$defs/chon" }, "maxItems": 6 }
+        }
+      }
+    },
+    "bia": {
+      "type": "object", "required": ["chon", "ten"], "additionalProperties": false,
+      "properties": {
+        "chon": { "$ref": "#/$defs/chon" }, "ten": { "type": "string", "minLength": 1, "maxLength": 80 }, "nhan": { "type": "string", "maxLength": 40 },
+        "an_kem": { "type": "array", "items": { "$ref": "#/$defs/chon" }, "maxItems": 8 },
+        "can_giua": { "type": "boolean" }, "tru_cao": { "type": "number", "minimum": 0, "maximum": 600 }
+      }
+    },
+    "thanh_muc": { "type": "object", "additionalProperties": false, "properties": { "lien_ket": { "$ref": "#/$defs/chon_rong" } } },
+    "ghim_tren": { "$ref": "#/$defs/chon_rong" },
+    "the": { "$ref": "#/$defs/chon_rong" },
+    "dau_phan": { "$ref": "#/$defs/chon_rong" },
+    "o_so_phan": { "$ref": "#/$defs/chon_rong" },
+    "so_lon": { "type": "object", "additionalProperties": false, "properties": { "chon": { "$ref": "#/$defs/chon_rong" }, "co_toi_thieu": { "type": "number", "minimum": 10, "maximum": 80 }, "dem": { "type": "boolean" } } },
+    "bang": { "type": "object", "additionalProperties": false, "properties": { "chon": { "$ref": "#/$defs/chon_rong" }, "khung": { "$ref": "#/$defs/chon_rong" }, "khong_gay_nhan": { "type": "boolean" } } },
+    "go_emoji": { "type": "boolean" },
+    "bieu_do": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "ve_lai": { "type": "boolean" }, "co_chu_toi_thieu": { "type": "number", "minimum": 0, "maximum": 24 },
+        "doi_chu": { "type": "object", "additionalProperties": { "type": "string" } },
+        "hien_du_ten_truc": { "type": "boolean" }, "le_trai_tu_dong": { "type": "boolean" }
+      }
+    },
+    "mau": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "nhan": { "$ref": "#/$defs/mau" }, "phu": { "$ref": "#/$defs/mau" }, "nen_noi": { "$ref": "#/$defs/mau" }, "chu": { "$ref": "#/$defs/mau" }, "vien": { "$ref": "#/$defs/mau" } }
+    },
+    "nen_quang": { "type": "boolean" },
+    "cham_nhip": { "type": "boolean" },
+    "tuong_tac_goc": {
+      "type": "array", "maxItems": 12,
+      "items": {
+        "type": "object", "required": ["ten", "bam"], "additionalProperties": false,
+        "properties": {
+          "ten": { "type": "string" }, "mo_trang": { "type": "string" }, "bam": { "$ref": "#/$defs/chon" }, "cho_ms": { "type": "number", "minimum": 0, "maximum": 10000 },
+          "mong": { "type": "object", "additionalProperties": false, "properties": { "trang_dang_mo": { "type": "string" }, "co": { "$ref": "#/$defs/chon" } } }
+        }
+      }
+    },
+    "cho_tai_ms": { "type": "number", "minimum": 0, "maximum": 20000 }
+  }
+}

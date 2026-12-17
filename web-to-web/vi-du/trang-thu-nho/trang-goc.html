@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo quý cửa hàng mẫu</title>
+<style>
+  :root { --nen: #f6f7f9; --the: #ffffff; --chu: #16202e; --mo: #5b6677; --vien: #e2e6ec; --nhan: #0f766e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 "Segoe UI", Arial, sans-serif; color: var(--chu); background: var(--nen); }
+  header.dau { padding: 40px 24px 28px; max-width: 1100px; margin: 0 auto; }
+  header.dau h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.2; }
+  header.dau p { margin: 0 0 20px; color: var(--mo); max-width: 62ch; }
+  .tom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .o { background: var(--the); border: 1px solid var(--vien); border-radius: 10px; padding: 16px; }
+  .o small { display: block; color: var(--mo); }
+  .so { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  nav.ghim { position: sticky; top: 0; z-index: 20; background: var(--the); border-bottom: 1px solid var(--vien); }
+  #nav { display: flex; gap: 6px; max-width: 1100px; margin: 0 auto; padding: 10px 24px; overflow-x: auto; }
+  #nav a { padding: 6px 12px; border-radius: 999px; color: var(--chu); text-decoration: none; white-space: nowrap; }
+  #nav a:hover { background: #eef1f5; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 24px 40px; }
+  main > section { margin-top: 36px; }
+  .dau-phan { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--vien); margin-bottom: 18px; }
+  .dau-phan .thu { width: 34px; height: 34px; border-radius: 8px; background: var(--nhan); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .dau-phan h2 { margin: 0; font-size: 22px; }
+  .luoi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .vach { height: 8px; background: #e8ecf1; border-radius: 6px; margin-top: 10px; }
+  .vach > div { height: 100%; border-radius: 6px; background: var(--nhan); }
+  .loc { display: flex; gap: 8px; margin-bottom: 14px; }
+  .loc button { border: 1px solid var(--vien); background: var(--the); color: var(--chu); padding: 6px 14px; border-radius: 8px; cursor: pointer; font: inherit; }
+  .loc button.bat { background: var(--nhan); border-color: var(--nhan); color: #fff; }
+  .khung-bang { overflow-x: auto; background: var(--the); border: 1px solid var(--vien); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 980px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--vien); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--mo); font-weight: 600; background: #fafbfc; }
+  .viec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .viec h3 { margin: 0 0 6px; font-size: 16px; }
+  .viec p { margin: 0; color: var(--mo); }
+  footer { max-width: 1100px; margin: 0 auto; padding: 24px; color: var(--mo); }
+  svg text { font: 12px "Segoe UI", Arial, sans-serif; fill: var(--mo); }
+  @media (max-width: 700px) { .tom, .viec { grid-template-columns: 1fr; } .luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } header.dau h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<header class="dau">
+  <h1>Báo cáo quý cửa hàng mẫu</h1>
+  <p>Trang thử đi kèm skill. Số liệu tự đặt để kiểm máy, không phải số của doanh nghiệp nào.</p>
+  <div class="tom">
+    <div class="o"><small>Doanh thu 6 tháng</small><div class="so">4.860 Tr</div></div>
+    <div class="o"><small>Đơn hàng</small><div class="so">12.480</div></div>
+    <div class="o"><small>Tỷ lệ quay lại</small><div class="so">31,5%</div></div>
+  </div>
+</header>
+<nav class="ghim"><div id="nav">
+  <a href="#tong-quan">Tổng quan</a><a href="#doanh-thu">Doanh thu</a><a href="#san-pham">Sản phẩm</a><a href="#viec-tiep">Việc tiếp theo</a>
+</div></nav>
+<main id="noi-dung"></main>
+<footer>Trang thử nhỏ · web-to-web · interactive-web-slides</footer>
+<script>
+(function () {
+  var THANG = [
+    { t: 'T5', q: 2, dt: 690, don: 1810 }, { t: 'T6', q: 2, dt: 742, don: 1925 }, { t: 'T7', q: 3, dt: 815, don: 2080 },
+    { t: 'T8', q: 3, dt: 798, don: 2040 }, { t: 'T9', q: 3, dt: 871, don: 2215 }, { t: 'T10', q: 4, dt: 944, don: 2410 }
+  ];
+  var SP = [
+    ['Nước giặt 3,6 lít', 3120, 189000, 590, 96, 12.5, 4.7, 310, 1.8],
+    ['Viên rửa bát hộp 60', 2240, 245000, 549, 82, 15.1, 4.6, 205, 2.4],
+    ['Nước lau sàn 2 lít', 1985, 99000, 197, 77, 9.8, 4.5, 420, 1.1],
+    ['Khăn giấy thùng 30', 1760, 215000, 378, 71, 11.2, 4.8, 260, 0.9],
+    ['Túi rác tự huỷ 5 cuộn', 1422, 65000, 92, 64, 8.4, 4.4, 515, 0.7],
+    ['Nước rửa tay 500 ml', 1108, 79000, 88, 58, 10.6, 4.6, 340, 1.3]
+  ];
+  var loc = 0;
+  function so(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function tp(n) { return String(n).replace('.', ','); }
+  function bieuDo(ds) {
+    var w = 720, h = 260, l = 46, d = 222, max = 1000, bw = Math.min(70, (w - l - 20) / ds.length - 18), s = '';
+    for (var g = 0; g <= 4; g++) { var y = d - g * 50; s += '<line x1="' + l + '" y1="' + y + '" x2="' + (w - 10) + '" y2="' + y + '" stroke="#e2e6ec"/><text x="' + (l - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + g * 250 + '</text>'; }
+    ds.forEach(function (m, i) {
+      var x = l + 20 + i * (bw + 18), bh = Math.round(m.dt / max * 200);
+      s += '<rect x="' + x + '" y="' + (d - bh) + '" width="' + bw + '" height="' + bh + '" rx="4" fill="#0f766e"/>' +
+        '<text x="' + (x + bw / 2) + '" y="' + (d - bh - 6) + '" text-anchor="middle">' + m.dt + '</text><text x="' + (x + bw / 2) + '" y="' + (d + 18) + '" text-anchor="middle">' + m.t + '</text>';
+    });
+    var pts = ds.map(function (m, i) { return (l + 20 + i * (bw + 18) + bw / 2) + ',' + (d - Math.round(m.don / 2500 * 200)); }).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke="#d97706" stroke-width="2"/>';
+    return '<svg id="bd-doanh-thu" viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Doanh thu theo tháng">' + s + '</svg>';
+  }
+  function ve() {
+    var ds = THANG.filter(function (m) { return !loc || m.q === loc; });
+    var dt = ds.reduce(function (a, m) { return a + m.dt; }, 0), don = ds.reduce(function (a, m) { return a + m.don; }, 0);
+    var h = '';
+    h += '<section id="tong-quan"><div class="dau-phan"><span class="thu">1</span><h2>Tổng quan ⭐</h2></div><div class="luoi">' +
+      [['Doanh thu', so(dt) + ' Tr', Math.round(dt / 48.6)], ['Đơn hàng', so(don), Math.round(don / 124.8)], ['Giá trị đơn', so(Math.round(dt * 1000 / don)) + ' K', 78], ['Đánh giá 5 sao', '86,4%', 86]]
+        .map(function (c) { return '<div class="o"><small>' + c[0] + '</small><div class="so">' + c[1] + '</div><div class="vach"><div style="width:' + Math.min(100, c[2]) + '%"></div></div></div>'; }).join('') + '</div></section>';
+    h += '<section id="doanh-thu"><div class="dau-phan"><span class="thu">2</span><h2>Doanh thu theo tháng (triệu đồng)</h2></div><div class="loc" id="loc">' +
+      [['Tất cả', 0], ['Quý 3', 3], ['Quý 4', 4]].map(function (b) { return '<button type="button" data-q="' + b[1] + '"' + (loc === b[1] ? ' class="bat"' : '') + '>' + b[0] + '</button>'; }).join('') +
+      '</div><div class="o">' + bieuDo(ds) + '</div></section>';
+    h += '<section id="san-pham"><div class="dau-phan"><span class="thu">3</span><h2>Sản phẩm bán chạy</h2></div><div class="khung-bang"><table><thead><tr>' +
+      ['Sản phẩm', 'Đã bán', 'Giá (đ)', 'Doanh thu (Tr)', 'Điểm kho', 'Tỷ lệ chuyển đổi (%)', 'Sao', 'Tồn kho', 'Hoàn (%)'].map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      SP.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + so(r[1]) + '</td><td>' + so(r[2]) + '</td><td>' + so(r[3]) + '</td><td>' + r[4] + '</td><td>' + tp(r[5]) + '</td><td>' + tp(r[6]) + '</td><td>' + so(r[7]) + '</td><td>' + tp(r[8]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></section>';
+    h += '<section id="viec-tiep"><div class="dau-phan"><span class="thu">4</span><h2>Việc tiếp theo</h2></div><div class="viec">' +
+      [['Nhập thêm nước giặt', 'Tồn 310, bán 3.120 trong 6 tháng: đặt 1.200 can trước ngày 25.'], ['Giảm hoàn viên rửa bát', 'Tỷ lệ hoàn 2,4% cao nhất nhóm: đổi hộp, thêm tờ hướng dẫn.'], ['Thử gói combo', 'Ghép túi rác với nước lau sàn, đo 2 tuần, mục tiêu 300 đơn.']]
+        .map(function (v) { return '<div class="o"><h3>' + v[0] + '</h3><p>' + v[1] + '</p></div>'; }).join('') + '</div></section>';
+    document.getElementById('noi-dung').innerHTML = h;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#loc button') : null; if (!b) return;
+    loc = Number(b.getAttribute('data-q')); ve();
+  });
+  ve();
+})();
+</script>
+</body>
+</html>

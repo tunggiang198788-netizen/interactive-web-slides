@@ -1,0 +1,98 @@
+/* ==========================================================================
+   THEME 03: MAGAZINE EDITORIAL (Cảm hứng: frontend-slides Emerald Editorial + Economist)
+   Kiến trúc: Tạp chí kinh doanh cổ điển có đường kẻ đôi masthead trên đỉnh,
+   cột lề trái 150px là số chương serif khổng lồ + gạch dọc biên tập, điều hướng trên phải.
+   ========================================================================== */
+html[data-style="magazine-cover"] {
+  --bg: #f6f2e9; --bg-panel: #fffdf8;
+  --card-bg: #fffdf8; --card-border: rgba(16, 42, 34, 0.16);
+  --text: #102a22; --text-muted: #425c53; --text-dim: #708880;
+  --accent: #047857; --accent-soft: rgba(4, 120, 87, 0.10);
+  --danger: #b91c1c; --danger-soft: rgba(185, 28, 28, 0.10);
+  --success: #0f766e; --success-soft: rgba(15, 118, 110, 0.11);
+  --grid: transparent; --line: rgba(16, 42, 34, 0.14);
+  --track: rgba(16, 42, 34, 0.08); --muted-fill: #94a8a1;
+  --pill-bg: rgba(255, 253, 248, 0.94); --drawer-bg: rgba(246, 242, 233, 0.98);
+  --wm: transparent; --shadow: 0 10px 26px rgba(16, 42, 34, 0.11);
+  --card-shadow: none; --sweep: rgba(255, 255, 255, 0.72);
+}
+html[data-style="magazine-cover"][data-theme="dark"] {
+  --bg: #101b17; --bg-panel: #162520;
+  --card-bg: #15221d; --card-border: rgba(226, 238, 232, 0.15);
+  --text: #f0f5f2; --text-muted: #a6bdb4; --text-dim: #738f84;
+  --accent: #34d399; --accent-soft: rgba(52, 211, 153, 0.15);
+  --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.15);
+  --success: #2dd4bf; --success-soft: rgba(45, 212, 191, 0.15);
+  --line: rgba(226, 238, 232, 0.12); --track: rgba(226, 238, 232, 0.09);
+  --muted-fill: #5f7a70; --pill-bg: rgba(21, 34, 29, 0.94); --drawer-bg: rgba(16, 27, 23, 0.98);
+  --sweep: rgba(240, 245, 242, 0.15);
+}
+html[data-style="magazine-cover"] body::before,
+html[data-style="magazine-cover"] body::after { background-image: none; }
+html[data-style="magazine-cover"] .watermark-num { display: none; }
+
+/* Masthead đường kẻ đôi trên đỉnh trang */
+html[data-style="magazine-cover"] .top-chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 14px; left: 48px; right: 48px; padding: 8px 0 10px;
+  border-top: 3px solid var(--text); border-bottom: 1px solid var(--text);
+  z-index: 30; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+}
+html[data-style="magazine-cover"] .tc-dots { display: none; }
+html[data-style="magazine-cover"] .tc-brand { font-family: "Times New Roman", Cambria, var(--font-sans); font-weight: 700; font-size: 13px; color: var(--text); }
+html[data-style="magazine-cover"] .tc-sec { margin-left: 16px; color: var(--accent); font-family: var(--font-mono); font-weight: 700; }
+html[data-style="magazine-cover"] .tc-badge { font-family: "Times New Roman", Cambria, serif; font-style: italic; color: var(--text-muted); }
+
+/* Bố cục báo in 2 cột: lề trái là số chương lớn, phải là tiêu đề serif + bài */
+html[data-style="magazine-cover"] .slide { padding: 78px 48px 86px; transform: translateY(16px); }
+html[data-style="magazine-cover"] .slide.from-left { transform: translateY(-16px); }
+html[data-style="magazine-cover"] .slide.active { transform: none; }
+html[data-style="magazine-cover"] .slide-scroll { max-width: 1180px; }
+html[data-style="magazine-cover"] .slide-frame {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 36px; align-items: start;
+}
+html[data-style="magazine-cover"] .slide-head {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 36px;
+  padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); align-items: end;
+}
+html[data-style="magazine-cover"] .slide-idx {
+  display: block; grid-row: 1 / 4; font-family: "Times New Roman", Cambria, serif;
+  font-size: clamp(64px, 7vw, 96px); font-weight: 700; line-height: .88;
+  color: var(--accent); border-right: 1px solid var(--line); padding-right: 24px; text-align: right;
+}
+html[data-style="magazine-cover"] .slide-head .section-tag,
+html[data-style="magazine-cover"] .slide-head .slide-title,
+html[data-style="magazine-cover"] .slide-head .slide-subtitle { grid-column: 2; }
+html[data-style="magazine-cover"] .slide-title {
+  font-family: "Times New Roman", Cambria, var(--font-sans); font-weight: 700; letter-spacing: -.01em; line-height: 1.18;
+}
+html[data-style="magazine-cover"] .slide-body { grid-column: 2; min-width: 0; }
+
+/* Thẻ dạng báo in phẳng, bo góc tối thiểu */
+html[data-style="magazine-cover"] .glass-card,
+html[data-style="magazine-cover"] .kpi,
+html[data-style="magazine-cover"] .tile,
+html[data-style="magazine-cover"] .duo-a > .fig,
+html[data-style="magazine-cover"] .num-list li { border-radius: 2px; }
+html[data-style="magazine-cover"] .glass-card { border-top: 2px solid var(--accent); }
+
+/* Điều hướng tối giản góc dưới trái ngay dưới cột số chương */
+html[data-style="magazine-cover"] .control-pill { left: 48px; bottom: 18px; transform: none; border-radius: 4px; }
+html[data-style="magazine-cover"] .style-menu { left: 48px; transform: translateY(8px); }
+html[data-style="magazine-cover"] .style-menu.open { transform: translateY(0); }
+
+@media (max-width: 900px) {
+  html[data-style="magazine-cover"] .top-chrome { left: 16px; right: 16px; }
+  html[data-style="magazine-cover"] .tc-sec { display: none; }
+  html[data-style="magazine-cover"] .slide { padding: 68px 16px 86px; }
+  html[data-style="magazine-cover"] .slide-frame,
+  html[data-style="magazine-cover"] .slide-head { grid-template-columns: 1fr; }
+  html[data-style="magazine-cover"] .slide-idx { display: none; }
+  html[data-style="magazine-cover"] .slide-head .section-tag,
+  html[data-style="magazine-cover"] .slide-head .slide-title,
+  html[data-style="magazine-cover"] .slide-head .slide-subtitle,
+  html[data-style="magazine-cover"] .slide-body { grid-column: 1; }
+  html[data-style="magazine-cover"] .control-pill { left: 50%; transform: translateX(-50%); }
+  html[data-style="magazine-cover"] .style-menu { left: 50%; transform: translateX(-50%) translateY(8px); }
+  html[data-style="magazine-cover"] .style-menu.open { transform: translateX(-50%) translateY(0); }
+}

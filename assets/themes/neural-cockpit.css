@@ -1,0 +1,87 @@
+/* ==========================================================================
+   THEME 02: NEURAL COCKPIT (Cảm hứng: html-ppt-skill graphify-dark-graph + Linear)
+   Kiến trúc: Buồng lái ứng dụng có Top Bar cố định + Sidebar mục lục bên trái
+   luôn mở trên desktop + Canvas mạng lưới Neural sống động phía sau + Bento Glass.
+   ========================================================================== */
+html[data-style="neural-cockpit"] {
+  --bg: #eef2f8; --bg-panel: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.84); --card-border: rgba(37, 99, 235, 0.14);
+  --text: #0f172a; --text-muted: #475569; --text-dim: #64748b;
+  --accent: #2563eb; --accent-soft: rgba(37, 99, 235, 0.12);
+  --danger: #e11d48; --danger-soft: rgba(225, 29, 72, 0.11);
+  --success: #059669; --success-soft: rgba(5, 150, 105, 0.12);
+  --grid: transparent; --line: rgba(15, 23, 42, 0.08);
+  --track: rgba(15, 23, 42, 0.07); --muted-fill: #94a3b8;
+  --pill-bg: rgba(255, 255, 255, 0.92); --drawer-bg: rgba(255, 255, 255, 0.92);
+  --wm: transparent; --shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  --card-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --sweep: rgba(255, 255, 255, 0.85);
+}
+html[data-style="neural-cockpit"][data-theme="dark"] {
+  --bg: #07080f; --bg-panel: #0e111d;
+  --card-bg: rgba(17, 22, 38, 0.68); --card-border: rgba(96, 165, 250, 0.16);
+  --text: #f1f5f9; --text-muted: #94a3b8; --text-dim: #64748b;
+  --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.18);
+  --danger: #f43f5e; --danger-soft: rgba(244, 63, 94, 0.16);
+  --success: #10b981; --success-soft: rgba(16, 185, 129, 0.16);
+  --line: rgba(148, 163, 184, 0.11); --track: rgba(148, 163, 184, 0.09);
+  --muted-fill: #52607a; --pill-bg: rgba(14, 17, 29, 0.90); --drawer-bg: rgba(10, 13, 24, 0.88);
+  --shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+  --card-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --sweep: rgba(96, 165, 250, 0.09);
+}
+html[data-style="neural-cockpit"] body::before {
+  background-image: radial-gradient(50% 40% at 62% 0%, var(--accent-soft), transparent 72%);
+  background-size: 100% 100%;
+}
+html[data-style="neural-cockpit"] .watermark-num { display: none; }
+
+/* Top Cockpit Bar cố định */
+html[data-style="neural-cockpit"] .top-chrome {
+  display: flex; align-items: center; justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0; height: 46px; padding: 0 20px;
+  background: var(--drawer-bg); border-bottom: 1px solid var(--card-border);
+  backdrop-filter: blur(18px); z-index: 35; font-family: var(--font-mono); font-size: 12px;
+}
+html[data-style="neural-cockpit"] .tc-left { display: flex; align-items: center; gap: 12px; }
+html[data-style="neural-cockpit"] .tc-dots { display: inline-flex; align-items: center; }
+html[data-style="neural-cockpit"] .tc-dots i:first-child { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px var(--success); display: inline-block; }
+html[data-style="neural-cockpit"] .tc-dots i:not(:first-child) { display: none; }
+html[data-style="neural-cockpit"] .tc-brand { font-weight: 800; color: var(--text); letter-spacing: .02em; }
+html[data-style="neural-cockpit"] .tc-sec { color: var(--text-dim); padding-left: 12px; border-left: 1px solid var(--line); }
+html[data-style="neural-cockpit"] .tc-badge { padding: 3px 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+
+html[data-style="neural-cockpit"] .progress-track { top: 46px; height: 2px; }
+html[data-style="neural-cockpit"] .app-shell { padding-top: 46px; }
+html[data-style="neural-cockpit"] .outline-drawer { --sidebar-w: 244px; }
+
+/* Chuyển cảnh phóng nhẹ không gian (Spatial Zoom) */
+html[data-style="neural-cockpit"] .slide { padding: 28px 36px 84px; transform: scale(.955); }
+html[data-style="neural-cockpit"] .slide.from-left { transform: scale(1.035); }
+html[data-style="neural-cockpit"] .slide.active { transform: none; }
+html[data-style="neural-cockpit"] .slide-scroll { max-width: 1120px; }
+
+/* Bento Glass cards */
+html[data-style="neural-cockpit"] .glass-card,
+html[data-style="neural-cockpit"] .kpi,
+html[data-style="neural-cockpit"] .tile,
+html[data-style="neural-cockpit"] .duo-a > .fig {
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 14px;
+}
+html[data-style="neural-cockpit"] .glass-card:hover,
+html[data-style="neural-cockpit"] .kpi:hover {
+  border-color: rgba(96, 165, 250, 0.36);
+}
+html[data-style="neural-cockpit"] .control-pill { left: auto; right: 24px; bottom: 18px; transform: none; border-radius: 12px; }
+html[data-style="neural-cockpit"] .style-menu { left: auto; right: 24px; transform: translateY(8px); }
+html[data-style="neural-cockpit"] .style-menu.open { transform: translateY(0); }
+
+@media (max-width: 900px) {
+  html[data-style="neural-cockpit"] .top-chrome { height: 42px; padding: 0 12px; gap: 8px; }
+  html[data-style="neural-cockpit"] .progress-track { top: 42px; }
+  html[data-style="neural-cockpit"] .app-shell { padding-top: 42px; }
+  html[data-style="neural-cockpit"] .tc-sec { display: none; }
+  html[data-style="neural-cockpit"] .control-pill { left: 50%; right: auto; transform: translateX(-50%); }
+  html[data-style="neural-cockpit"] .style-menu { left: 50%; right: auto; transform: translateX(-50%) translateY(8px); }
+  html[data-style="neural-cockpit"] .style-menu.open { transform: translateX(-50%) translateY(0); }
+}

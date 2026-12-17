@@ -1,0 +1,95 @@
+/* ==========================================================================
+   THEME 04: BLUEPRINT CAD WHITEPAPER (Cảm hứng: html-ppt-skill knowledge-arch-blueprint)
+   Kiến trúc: Khung bản vẽ kỹ thuật 4 cạnh có thước tọa độ A-D / 1-3 +
+   Khung Tên Bản Vẽ (Title Block) góc dưới phải, giấy kỹ thuật kem & đỏ gỉ / navy Cyan.
+   ========================================================================== */
+html[data-style="arch-whitepaper"] {
+  --bg: #f0eae0; --bg-panel: #faf6ef;
+  --card-bg: #faf6ef; --card-border: #1f242b;
+  --text: #181c22; --text-muted: #4b525c; --text-dim: #757c87;
+  --accent: #b5392a; --accent-soft: rgba(181, 57, 42, 0.11);
+  --danger: #991b1b; --danger-soft: rgba(153, 27, 27, 0.10);
+  --success: #1d4ed8; --success-soft: rgba(29, 78, 216, 0.10);
+  --grid: rgba(24, 28, 34, 0.065); --line: rgba(24, 28, 34, 0.16);
+  --track: rgba(24, 28, 34, 0.08); --muted-fill: #8d939c;
+  --pill-bg: #faf6ef; --drawer-bg: #f0eae0;
+  --wm: transparent; --shadow: 0 8px 24px rgba(24, 28, 34, 0.14);
+  --card-shadow: 3px 3px 0 rgba(24, 28, 34, 0.12);
+  --sweep: rgba(255, 255, 255, 0.65);
+}
+html[data-style="arch-whitepaper"][data-theme="dark"] {
+  --bg: #08172b; --bg-panel: #0e223d;
+  --card-bg: rgba(14, 34, 61, 0.78); --card-border: rgba(56, 189, 248, 0.45);
+  --text: #e6f2ff; --text-muted: #98b8d9; --text-dim: #6284ab;
+  --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.16);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, 0.16);
+  --success: #f59e0b; --success-soft: rgba(245, 158, 11, 0.16);
+  --grid: rgba(56, 189, 248, 0.09); --line: rgba(56, 189, 248, 0.22);
+  --track: rgba(56, 189, 248, 0.12); --muted-fill: #4b6e94;
+  --pill-bg: rgba(8, 23, 43, 0.94); --drawer-bg: rgba(8, 23, 43, 0.98);
+  --card-shadow: none; --sweep: rgba(56, 189, 248, 0.24);
+}
+html[data-style="arch-whitepaper"] body::before {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+html[data-style="arch-whitepaper"] body::after { background-image: none; }
+html[data-style="arch-whitepaper"] .watermark-num { display: none; }
+
+/* Khung bản vẽ kỹ thuật 4 cạnh + thước tọa độ + Khung tên bản vẽ (Title Block) */
+html[data-style="arch-whitepaper"] .cad-chrome {
+  display: block; position: fixed; inset: 0; pointer-events: none; z-index: 25;
+}
+html[data-style="arch-whitepaper"] .cad-border {
+  position: absolute; inset: 14px; border: 1.5px solid var(--card-border);
+  box-shadow: inset 0 0 0 4px var(--bg), inset 0 0 0 5px var(--line);
+}
+html[data-style="arch-whitepaper"] .cad-coords-x {
+  position: absolute; top: 18px; left: 56px; right: 56px; display: flex; justify-content: space-around;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--text-dim); letter-spacing: .12em;
+}
+html[data-style="arch-whitepaper"] .cad-coords-y {
+  position: absolute; left: 21px; top: 64px; bottom: 64px; display: flex; flex-direction: column; justify-content: space-around;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--text-dim);
+}
+html[data-style="arch-whitepaper"] .cad-titleblock {
+  position: absolute; right: 20px; bottom: 20px; background: var(--bg-panel);
+  border: 1.5px solid var(--card-border); padding: 7px 14px; font-family: var(--font-mono);
+}
+html[data-style="arch-whitepaper"] .cad-titleblock .tb-k {
+  font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .06em; border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 4px;
+}
+html[data-style="arch-whitepaper"] .cad-titleblock .tb-v {
+  display: flex; gap: 14px; font-size: 10px; color: var(--text-muted); font-weight: 700;
+}
+
+/* Chuyển cảnh quét kỹ thuật + bố cục lọt lòng khung CAD */
+html[data-style="arch-whitepaper"] .slide { padding: 44px 56px 86px; clip-path: inset(0 0 0 100%); transform: none; transition: opacity .35s ease, clip-path .48s cubic-bezier(.22, 1, .36, 1), visibility .35s; }
+html[data-style="arch-whitepaper"] .slide.from-left { clip-path: inset(0 100% 0 0); }
+html[data-style="arch-whitepaper"] .slide.active { clip-path: inset(0 0 0 0); }
+html[data-style="arch-whitepaper"] .slide-title { font-family: var(--font-mono); font-weight: 800; letter-spacing: -.03em; font-size: clamp(22px, 2.8vw, 36px); }
+html[data-style="arch-whitepaper"] .glass-card,
+html[data-style="arch-whitepaper"] .kpi,
+html[data-style="arch-whitepaper"] .tile,
+html[data-style="arch-whitepaper"] .duo-a > .fig { border-radius: 3px; border-width: 1.5px; }
+html[data-style="arch-whitepaper"] .duo-a > .fig { border-style: dashed; }
+
+/* Nút điều hướng đặt góc dưới trái gọn trong khung bản vẽ */
+html[data-style="arch-whitepaper"] .control-pill { left: 26px; bottom: 24px; transform: none; border-radius: 4px; border-width: 1.5px; }
+html[data-style="arch-whitepaper"] .style-menu { left: 26px; transform: translateY(8px); }
+html[data-style="arch-whitepaper"] .style-menu.open { transform: translateY(0); }
+
+@media (max-width: 900px) {
+  html[data-style="arch-whitepaper"] .cad-coords-x,
+  html[data-style="arch-whitepaper"] .cad-coords-y,
+  html[data-style="arch-whitepaper"] .cad-titleblock { display: none; }
+  html[data-style="arch-whitepaper"] .cad-border { inset: 6px; }
+  html[data-style="arch-whitepaper"] .slide { padding: 26px 18px 86px; }
+  html[data-style="arch-whitepaper"] .control-pill { left: 50%; transform: translateX(-50%); }
+  html[data-style="arch-whitepaper"] .style-menu { left: 50%; transform: translateX(-50%) translateY(8px); }
+  html[data-style="arch-whitepaper"] .style-menu.open { transform: translateX(-50%) translateY(0); }
+}
